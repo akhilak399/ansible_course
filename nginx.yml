@@ -1,0 +1,25 @@
+
+---
+- hosts: servers
+  become: true
+
+  tasks:
+    - name: Install EPEL repository
+      ansible.builtin.yum:
+        name: epel-release
+        state: present
+
+    - name: Refresh YUM repository cache
+      ansible.builtin.yum:
+        update_cache: true
+
+    - name: Install Nginx
+      ansible.builtin.yum:
+        name: nginx
+        state: present
+
+    - name: Start and enable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

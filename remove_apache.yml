@@ -1,0 +1,21 @@
+
+---
+- hosts: all
+  become: true
+
+  tasks:
+    - name: Stop and disable Apache service
+      ansible.builtin.service:
+        name: httpd
+        state: stopped
+        enabled: false
+
+    - name: Remove Apache package
+      ansible.builtin.yum:
+        name: httpd
+        state: absent
+
+    - name: Remove PHP package
+      ansible.builtin.yum:
+        name: php
+        state: absent
